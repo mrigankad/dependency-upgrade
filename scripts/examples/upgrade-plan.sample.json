@@ -1,0 +1,60 @@
+{
+  "repo": "example-shop-web",
+  "status": "DONE_WITH_CONCERNS",
+  "reason": "express held at 4.21.2; the 5.x router change needs a code pass in the api service, tracked separately. Not tested: PDF export path, needs a font server absent here.",
+  "rollback": "git revert <merge-commit-of-pr-214> then run npm ci; for the patch group, git revert <merge-commit-of-pr-201>",
+  "upgrades": [
+    {
+      "package": "lodash",
+      "from": "4.17.20",
+      "to": "4.17.21",
+      "kind": "patch",
+      "changelog_read": true,
+      "breaking_notes": "none in the changelog; fix for prototype pollution in merge helpers",
+      "tests_passed": true,
+      "evidence": "`npm test` 212 passed, 0 failed; `npm run build` exit 0",
+      "lockfile_diff": "package-lock.json +2 -2, 1 package",
+      "pr": "#201",
+      "advisory": "GHSA-abcd-efgh-ijkl"
+    },
+    {
+      "package": "zod",
+      "from": "3.22.4",
+      "to": "3.25.0",
+      "kind": "minor",
+      "changelog_read": true,
+      "breaking_notes": "none that affect our schemas; new optional helpers only",
+      "tests_passed": true,
+      "evidence": "`npm test -- schemas` 64 passed, 0 failed; `npm run build` exit 0",
+      "lockfile_diff": "package-lock.json +9 -9, 2 packages",
+      "pr": "#208",
+      "advisory": ""
+    },
+    {
+      "package": "express",
+      "from": "4.18.2",
+      "to": "4.21.2",
+      "kind": "minor",
+      "changelog_read": true,
+      "breaking_notes": "4.21 is a patch-compatible step; the 5.x change is held, see reason",
+      "tests_passed": true,
+      "evidence": "`npm test -- api` 88 passed, 0 failed",
+      "lockfile_diff": "package-lock.json +14 -14, 6 packages",
+      "pr": "#209",
+      "advisory": ""
+    },
+    {
+      "package": "typescript",
+      "from": "5.4.5",
+      "to": "6.0.2",
+      "kind": "major",
+      "changelog_read": true,
+      "breaking_notes": "strict defaults changed; 3 type errors in checkout fixed in the same PR; no runtime change",
+      "tests_passed": true,
+      "evidence": "`npx tsc --noEmit` exit 0 after fixes; `npm test` 212 passed, 0 failed",
+      "lockfile_diff": "package-lock.json +3 -3, 1 package",
+      "pr": "#214",
+      "advisory": ""
+    }
+  ]
+}

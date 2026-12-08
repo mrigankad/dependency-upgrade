@@ -1,0 +1,56 @@
+{
+  "repo": "example-shop-web",
+  "status": "DONE",
+  "upgrades": [
+    {
+      "package": "express",
+      "from": "4.18.2",
+      "to": "5.1.0",
+      "kind": "minor",
+      "changelog_read": false,
+      "breaking_notes": "",
+      "tests_passed": false,
+      "evidence": "it looked fine",
+      "lockfile_diff": "",
+      "pr": "",
+      "advisory": "fixed in 5.x"
+    },
+    {
+      "package": "typescript",
+      "from": "5.4.5",
+      "to": "6.0.2",
+      "kind": "major",
+      "changelog_read": false,
+      "breaking_notes": "",
+      "tests_passed": true,
+      "evidence": "tests pass",
+      "lockfile_diff": "package-lock.json +3 -3",
+      "pr": "#300"
+    },
+    {
+      "package": "eslint",
+      "from": "8.57.0",
+      "to": "9.2.0",
+      "kind": "major",
+      "changelog_read": true,
+      "breaking_notes": "flat config is the default now",
+      "tests_passed": true,
+      "evidence": "`npm run lint` exit 0; `npm test` 212 passed",
+      "lockfile_diff": "package-lock.json +40 -31, 18 packages",
+      "pr": "#300",
+      "advisory": "GHSA-bad-id"
+    },
+    {
+      "package": "typescript",
+      "from": "5.4.5",
+      "to": "5.5.0",
+      "kind": "patch",
+      "changelog_read": true,
+      "breaking_notes": "",
+      "tests_passed": true,
+      "evidence": "`npm test` 212 passed",
+      "lockfile_diff": "package-lock.json +3 -3",
+      "pr": "#301"
+    }
+  ]
+}

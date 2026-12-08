@@ -1,0 +1,27 @@
+{
+  "express": {
+    "current": "4.18.2",
+    "wanted": "4.21.2",
+    "latest": "5.1.0",
+    "dependent": "api",
+    "location": "node_modules/express"
+  },
+  "esbuild": {
+    "current": "0.19.2",
+    "wanted": "0.19.12",
+    "latest": "0.21.5",
+    "dependent": "web",
+    "location": "node_modules/esbuild"
+  },
+  "left-pad-next": {
+    "current": "v1.x",
+    "wanted": "1.2.0",
+    "latest": "2.0.0",
+    "dependent": "web",
+    "location": "node_modules/left-pad-next"
+  },
+  "sharp": {
+    "current": "0.33.2",
+    "wanted": "0.33.5"
+  }
+}
